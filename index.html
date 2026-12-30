@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小豬撲滿 SmartSaver 🐷｜雲端同步可愛存錢管家</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #fff5f7;
+      --bg-bottom: #fffdf0;
+      --card: #ffffff;
+      --text: #5a464c;
+      --muted: #9a838a;
+      --primary: #ff85a2;
+      --primary-soft: #ffe4ec;
+      --mint: #5ec2a6;
+      --mint-soft: #e6f7f2;
+      --peach: #ffae6d;
+      --peach-soft: #fff2e6;
+      --berry: #ff6b81;
+      --berry-soft: #ffe8eb;
+      --border: #f7dce3;
+      --shadow: 0 8px 24px rgba(255, 133, 162, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--bg-top) 0%, #fef6ff 48%, var(--bg-bottom) 100%);
+      color: var(--text);
+      padding: 24px 16px 40px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 12px 16px 4px;
+    }
+
+    .mascot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow);
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      animation: bounce 2.6s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      color: #ff5c8a;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0 0 10px;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      box-shadow: 0 2px 8px rgba(255, 133, 162, 0.08);
+    }
+
+    .sync-badge.ok {
+      background: var(--mint-soft);
+      border-color: #b8e9db;
+      color: #2c7a65;
+    }
+
+    .sync-badge.warn {
+      background: var(--peach-soft);
+      border-color: #ffd9b3;
+      color: #b5621b;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 22px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: #ff5c8a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 10px 0 4px;
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fffafb;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 133, 162, 0.2);
+      background: #fff;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ff9ab2 0%, #ff7597 100%);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+      box-shadow: 0 4px 12px rgba(255, 117, 151, 0.3);
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(255, 117, 151, 0.4);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button.secondary {
+      background: var(--primary-soft);
+      color: #e04f77;
+      box-shadow: none;
+      margin-top: 10px;
+    }
+
+    button.secondary:hover {
+      background: #ffd4e1;
+      box-shadow: none;
+    }
+
+    button.danger-btn {
+      background: #fff;
+      color: var(--berry);
+      border: 1.5px solid #ffd1d8;
+      box-shadow: none;
+      width: auto;
+      padding: 5px 12px;
+      margin: 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    button.danger-btn:hover {
+      background: var(--berry-soft);
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 10px 4px;
+      border-bottom: 2px dotted var(--border);
+      font-size: 0.92rem;
+    }
+
+    .stat-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .stat-val {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #4a373d;
+    }
+
+    .alert-box {
+      padding: 14px 16px;
+      border-radius: 18px;
+      font-size: 0.9rem;
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    .alert-box.ok {
+      background: var(--mint-soft);
+      border: 2px solid #b8e9db;
+      color: #2c7a65;
+    }
+
+    .alert-box.warn {
+      background: var(--peach-soft);
+      border: 2px solid #ffd9b3;
+      color: #b5621b;
+    }
+
+    .alert-box.danger {
+      background: var(--berry-soft);
+      border: 2px solid #ffc4cc;
+      color: #c23b50;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 16px;
+      background: #f9e6ec;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+      padding: 3px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 6px;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      text-align: left;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+
+    td {
+      background: #fffafb;
+      padding: 10px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td:first-child {
+      border-left: 1px solid var(--border);
+      border-radius: 12px 0 0 12px;
+    }
+
+    td:last-child {
+      border-right: 1px solid var(--border);
+      border-radius: 0 12px 12px 0;
+      text-align: right;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: #d94c73;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+      padding: 24px 0;
+      background: #fffafb;
+      border-radius: 16px;
+      border: 2px dashed var(--border);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="mascot">🐷</div>
+      <h1>小豬撲滿 SmartSaver</h1>
+      <p class="subtitle">幫你算平均開銷・推薦存錢魔法・溫柔督促每天花費 ✨</p>
+      <div id="syncBadge" class="sync-badge">☁️ 正在連線 Firebase 雲端...</div>
+    </header>
+
+    <div class="grid-2">
+      <!-- 1. 收支與目標設定 -->
+      <section class="card">
+        <h2>🎯 1. 資產與存錢目標</h2>
+        <label>每月可動用收入 (NT$)</label>
+        <input id="income" type="number" min="0" value="35000" />
+
+        <label>現有可運用資產 (NT$)</label>
+        <input id="assets" type="number" min="0" value="50000" />
+
+        <label>存錢目標金額 (NT$)</label>
+        <input id="goalAmount" type="number" min="0" value="120000" />
+
+        <label>預計達成月數</label>
+        <input id="goalMonths" type="number" min="1" value="12" />
+
+        <button id="saveSettingsBtn">更新設定並幫我算算看 ✨</button>
+      </section>
+
+      <!-- 2. 策略推薦引擎 -->
+      <section class="card">
+        <h2>💡 2. 小豬推薦存錢策略</h2>
+        <div class="stat-row">
+          <span>目標缺口（目標 - 現有資產）</span>
+          <span class="stat-val" id="gapVal">NT$ 0</span>
+        </div>
+        <div class="stat-row">
+          <span>每月需存金額</span>
+          <span class="stat-val" id="requiredMonthlyVal">NT$ 0</span>
+        </div>
+        <div class="stat-row">
+          <span>推估日常開銷（含中位數）</span>
+          <span class="stat-val" id="baselineExpenseVal">NT$ 0</span>
+        </div>
+        <div class="stat-row">
+          <span>每月可存空間（收入 - 開銷）</span>
+          <span class="stat-val" id="freeCashVal">NT$ 0</span>
+        </div>
+        <div id="strategyResult"></div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <!-- 3. 新增開銷 -->
+      <section class="card">
+        <h2>📝 3. 記一筆日常開銷</h2>
+        <label>金額 (NT$)</label>
+        <input id="expAmount" type="number" min="1" placeholder="例如：120" />
+
+        <label>類別</label>
+        <select id="expCategory">
+          <option value="🏠 固定開銷">🏠 固定開銷（房租、帳單、訂閱）</option>
+          <option value="🍱 餐飲" selected>🍱 餐飲</option>
+          <option value="🚌 交通">🚌 交通</option>
+          <option value="🛍️ 娛樂與購物">🛍️ 娛樂與購物</option>
+          <option value="🎀 其他">🎀 其他</option>
+        </select>
+
+        <label>備註</label>
+        <input id="expNote" type="text" placeholder="例如：午餐便當、手搖飲" />
+
+        <button id="addExpenseBtn">記下來！➕</button>
+        <button id="seedDemoBtn" class="secondary">載入可愛範例資料 🍬</button>
+      </section>
+
+      <!-- 4. 日常督促儀表板 -->
+      <section class="card">
+        <h2>🌈 4. 本月開銷小管家</h2>
+        <div class="stat-row">
+          <span>本月建議預算（收入 - 每月需存）</span>
+          <span class="stat-val" id="monthlyBudgetVal">NT$ 0</span>
+        </div>
+        <div class="stat-row">
+          <span>目前累積開銷（均筆：<span id="avgPerTx">NT$ 0</span>）</span>
+          <span class="stat-val" id="spentVal">NT$ 0</span>
+        </div>
+        <div class="stat-row">
+          <span>剩餘可用額度</span>
+          <span class="stat-val" id="remainingVal">NT$ 0</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="budgetBar" style="width:0%"></div>
+        </div>
+        <div id="nudgeResult"></div>
+      </section>
+    </div>
+
+    <!-- 5. 紀錄列表 -->
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0;">📒 5. 開銷紀錄明細</h2>
+        <button id="clearAllBtn" class="danger-btn">清空所有紀錄 🗑️</button>
+      </div>
+      <div id="tableWrap"></div>
+    </section>
+  </div>
+
+  <!-- Firebase SDK (Modular v10) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCldKwbQDtobDqsZIcyL-kQy7w5RaX9oQE",
+      authDomain: "project-2332117050631132690.firebaseapp.com",
+      projectId: "project-2332117050631132690",
+      storageBucket: "project-2332117050631132690.firebasestorage.app",
+      messagingSenderId: "565741388404",
+      appId: "1:565741388404:web:a7d955d8a2636c1eeac721",
+      measurementId: "G-HD3C5Q8WMJ"
+    };
+
+    const STORAGE_KEY = 'smart_saver_mvp_v3_firebase';
+    const syncBadge = document.getElementById('syncBadge');
+
+    const defaultState = {
+      settings: { income: 35000, assets: 50000, goalAmount: 120000, goalMonths: 12 },
+      expenses: []
+    };
+
+    let db = null;
+    let docRef = null;
+    let state = loadLocalState();
+
+    function setSyncStatus(text, type = '') {
+      syncBadge.textContent = text;
+      syncBadge.className = 'sync-badge ' + type;
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    async function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (docRef) {
+        try {
+          setSyncStatus('☁️ 同步中...', 'warn');
+          await setDoc(docRef, {
+            ...state,
+            updatedAt: new Date().toISOString()
+          });
+          setSyncStatus('☁️ 已同步至 Firebase 雲端', 'ok');
+        } catch (err) {
+          console.warn('Firestore 寫入失敗，改存本地：', err);
+          setSyncStatus('💾 本地已存（雲端權限待開啟）', 'warn');
+        }
+      }
+    }
+
+    async function initFirebase() {
+      try {
+        const app = initializeApp(firebaseConfig);
+        try { getAnalytics(app); } catch {}
+        db = getFirestore(app);
+        docRef = doc(db, "smartsaver", "my_wallet");
+
+        const snap = await getDoc(docRef);
+        if (snap.exists()) {
+          const cloudData = snap.data();
+          if (cloudData.settings && Array.isArray(cloudData.expenses)) {
+            state = {
+              settings: cloudData.settings,
+              expenses: cloudData.expenses
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          }
+        }
+        setSyncStatus('☁️ 已連線 Firebase 雲端', 'ok');
+        render();
+      } catch (err) {
+        console.warn('Firebase 連線或權限錯誤：', err);
+        setSyncStatus('💾 本地模式（請確認 Firestore 已建立）', 'warn');
+        render();
+      }
+    }
+
+    function fmt(n) {
+      return 'NT$ ' + Math.round(n).toLocaleString('zh-Hant');
+    }
+
+    function median(arr) {
+      if (!arr.length) return 0;
+      const sorted = [...arr].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    }
+
+    function render() {
+      const { income, assets, goalAmount, goalMonths } = state.settings;
+      document.getElementById('income').value = income;
+      document.getElementById('assets').value = assets;
+      document.getElementById('goalAmount').value = goalAmount;
+      document.getElementById('goalMonths').value = goalMonths;
+
+      const amounts = state.expenses.map(e => Number(e.amount));
+      const totalSpent = amounts.reduce((a, b) => a + b, 0);
+      const avgTx = amounts.length ? totalSpent / amounts.length : 0;
+      const medTx = median(amounts);
+      const estimatedBaseline = amounts.length ? totalSpent : 0;
+
+      // 1. 目標缺口與策略推薦
+      const gap = Math.max(0, goalAmount - assets);
+      const requiredMonthly = goalMonths > 0 ? gap / goalMonths : gap;
+      const freeCash = income - estimatedBaseline;
+
+      document.getElementById('gapVal').textContent = fmt(gap);
+      document.getElementById('requiredMonthlyVal').textContent = fmt(requiredMonthly);
+      document.getElementById('baselineExpenseVal').textContent =
+        amounts.length ? `${fmt(estimatedBaseline)}（中位 ${fmt(medTx)}）` : '還沒記帳喔';
+      document.getElementById('freeCashVal').textContent = fmt(freeCash);
+
+      const strategyEl = document.getElementById('strategyResult');
+      if (gap === 0) {
+        strategyEl.innerHTML = `<div class="alert-box ok"><strong>🎉 太棒了！已經達標囉：</strong>你目前的資產已經超過設定目標，給自己拍拍手！👏</div>`;
+      } else if (requiredMonthly <= freeCash * 0.7 && requiredMonthly > 0) {
+        strategyEl.innerHTML = `<div class="alert-box ok"><strong>✨ 推薦策略：輕鬆自動存</strong><br>發薪日先悄悄把 <strong>${fmt(requiredMonthly)}</strong> 餵進小豬撲滿，剩下的錢就能開開心心花囉！</div>`;
+      } else if (requiredMonthly <= freeCash) {
+        strategyEl.innerHTML = `<div class="alert-box warn"><strong>💪 推薦策略：先留再花＋微調享樂</strong><br>目標可以達成，只是緩衝空間小一點～記得先存 <strong>${fmt(requiredMonthly)}</strong>，這週少買兩杯飲料就穩穩的！</div>`;
+      } else {
+        const deficit = requiredMonthly - Math.max(0, freeCash);
+        const realisticMonths = freeCash > 0 ? Math.ceil(gap / freeCash) : null;
+        strategyEl.innerHTML = `<div class="alert-box danger"><strong>🥺 目標有點緊喔：差約 ${fmt(deficit)}/月</strong><br>${
+          realisticMonths
+            ? `以目前的開銷節奏，把時間拉長到約 <strong>${realisticMonths} 個月</strong>會更舒服，或者一起試著省下 ${fmt(deficit)} 吧！`
+            : '目前收入還追不上開銷呢，我們先一起看看哪一項固定支出能瘦身～'
+        }</div>`;
+      }
+
+      // 2. 日常督促 (Nudge)
+      const monthlyBudget = Math.max(0, income - requiredMonthly);
+      const remaining = monthlyBudget - totalSpent;
+      const ratio = monthlyBudget > 0 ? (totalSpent / monthlyBudget) * 100 : (totalSpent > 0 ? 100 : 0);
+
+      document.getElementById('monthlyBudgetVal').textContent = fmt(monthlyBudget);
+      document.getElementById('avgPerTx').textContent = fmt(avgTx);
+      document.getElementById('spentVal').textContent = fmt(totalSpent);
+      document.getElementById('remainingVal').textContent = fmt(remaining);
+
+      const bar = document.getElementById('budgetBar');
+      bar.style.width = `${Math.min(100, ratio)}%`;
+      const nudgeEl = document.getElementById('nudgeResult');
+
+      if (ratio < 80) {
+        bar.style.background = 'linear-gradient(90deg, #7be0c3, #5ec2a6)';
+        nudgeEl.innerHTML = `<div class="alert-box ok">目前只用了預算的 <strong>${ratio.toFixed(0)}%</strong>，節奏超棒！繼續保持喔～🥳</div>`;
+      } else if (ratio < 100) {
+        bar.style.background = 'linear-gradient(90deg, #ffd194, #ffae6d)';
+        nudgeEl.innerHTML = `<div class="alert-box warn"><strong>🔔 溫柔提醒（${ratio.toFixed(0)}%）：</strong>快碰到本月上限囉！接下來幾天可以稍微省一下外食或小東西。</div>`;
+      } else {
+        bar.style.background = 'linear-gradient(90deg, #ff9aa8, #ff6b81)';
+        const byCat = {};
+        state.expenses.forEach(e => { byCat[e.category] = (byCat[e.category] || 0) + Number(e.amount); });
+        const topCat = Object.entries(byCat).sort((a, b) => b[1] - a[1])[0];
+        nudgeEl.innerHTML = `<div class="alert-box danger"><strong>🚨 小心超支囉（${ratio.toFixed(0)}%）：</strong>超過本月額度 ${fmt(Math.abs(remaining))} 啦！${
+          topCat ? `花最多的是「<strong>${topCat[0]}</strong>」（${fmt(topCat[1])}），我們先從這裡幫錢包止血吧～` : ''
+        }</div>`;
+      }
+
+      // 3. 表格明細
+      const tableWrap = document.getElementById('tableWrap');
+      if (!state.expenses.length) {
+        tableWrap.innerHTML = `<div class="empty">目前還沒有開銷紀錄喔～快新增一筆，或點上面的「載入可愛範例資料」玩玩看！🐷</div>`;
+      } else {
+        const rows = state.expenses
+          .map((e, i) => `
+            <tr>
+              <td>${e.date}</td>
+              <td><span class="cat-tag">${e.category}</span></td>
+              <td>${e.note || '-'}</td>
+              <td><strong>${fmt(e.amount)}</strong></td>
+              <td><button class="danger-btn" data-idx="${i}">刪除</button></td>
+            </tr>
+          `).join('');
+        tableWrap.innerHTML = `
+          <table>
+            <thead>
+              <tr><th>日期</th><th>類別</th><th>備註</th><th>金額</th><th style="text-align:right;">操作</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+        tableWrap.querySelectorAll('.danger-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.idx);
+            state.expenses.splice(idx, 1);
+            render();
+            saveState();
+          });
+        });
+      }
+    }
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      state.settings = {
+        income: Math.max(0, Number(document.getElementById('income').value) || 0),
+        assets: Math.max(0, Number(document.getElementById('assets').value) || 0),
+        goalAmount: Math.max(0, Number(document.getElementById('goalAmount').value) || 0),
+        goalMonths: Math.max(1, Number(document.getElementById('goalMonths').value) || 1)
+      };
+      render();
+      saveState();
+    });
+
+    document.getElementById('addExpenseBtn').addEventListener('click', () => {
+      const amount = Number(document.getElementById('expAmount').value);
+      if (!amount || amount <= 0) return alert('請輸入大於 0 的金額喔～');
+      const category = document.getElementById('expCategory').value;
+      const note = document.getElementById('expNote').value.trim();
+      const date = new Date().toLocaleDateString('zh-Hant');
+
+      state.expenses.unshift({ date, category, note, amount });
+      document.getElementById('expAmount').value = '';
+      document.getElementById('expNote').value = '';
+      render();
+      saveState();
+    });
+
+    document.getElementById('seedDemoBtn').addEventListener('click', () => {
+      const today = new Date().toLocaleDateString('zh-Hant');
+      state.expenses = [
+        { date: today, category: '🏠 固定開銷', note: '房租與水電', amount: 10000 },
+        { date: today, category: '🏠 固定開銷', note: '手機電信與訂閱', amount: 899 },
+        { date: today, category: '🍱 餐飲', note: '日常外食與早餐', amount: 4200 },
+        { date: today, category: '🚌 交通', note: '通勤月票', amount: 1200 },
+        { date: today, category: '🛍️ 娛樂與購物', note: '可愛文具與電影', amount: 2800 }
+      ];
+      render();
+      saveState();
+    });
+
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+      if (confirm('確定要清空所有開銷紀錄嗎？')) {
+        state.expenses = [];
+        render();
+        saveState();
+      }
+    });
+
+    // 先渲染本地資料，再非同步連線 Firebase
+    render();
+    initFirebase();
+  </script>
+</body>
+</html>
